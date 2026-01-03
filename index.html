@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expense Tracker</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #eef3f7;
+}
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.12);
+}
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #0a3d62;
+}
+.summary {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.summary div {
+    background: #0a3d62;
+    color: white;
+    flex: 1 1 250px;
+    margin: 10px;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+.summary p {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+.input-section {
+    text-align: center;
+}
+input {
+    width: 250px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #777;
+}
+.categories {
+    margin-top: 25px;
+}
+.categories h2 {
+    text-align: center;
+    color: #0a3d62;
+}
+.category-list {
+    list-style: none;
+    padding: 0;
+}
+.category-list li {
+    display: flex;
+    justify-content: space-between;
+    background: #1e9a59;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    color: #fff;
+}
+.category-list input {
+    width: 90px;
+    border: none;
+    border-radius: 6px;
+    text-align: right;
+    padding: 4px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>💰 Expense Tracker</h1>
+
+    <div class="input-section">
+        <input type="number" id="incomeInput" placeholder="Enter Total Income (₹)">
+    </div>
+
+    <div class="summary">
+        <div>
+            <h3>Total Income</h3>
+            <p id="totalIncome">₹0</p>
+        </div>
+        <div>
+            <h3>Remaining Balance</h3>
+            <p id="balance">₹0</p>
+        </div>
+    </div>
+
+    <div class="categories">
+        <h2>Expenses</h2>
+        <ul class="category-list">
+            <li>Food <input type="number" class="expense" value="0"></li>
+            <li>Clothes <input type="number" class="expense" value="0"></li>
+            <li>Entertainment <input type="number" class="expense" value="0"></li>
+            <li>Transport <input type="number" class="expense" value="0"></li>
+            <li>Other <input type="number" class="expense" value="0"></li>
+        </ul>
+    </div>
+</div>
+
+<script>
+const incomeInput = document.getElementById("incomeInput");
+const totalIncome = document.getElementById("totalIncome");
+const balance = document.getElementById("balance");
+const expenses = document.querySelectorAll(".expense");
+
+function updateTracker() {
+    let income = parseInt(incomeInput.value) || 0;
+    totalIncome.innerText = "₹" + income;
+
+    let totalSpent = 0;
+    expenses.forEach(e => totalSpent += parseInt(e.value) || 0);
+
+    balance.innerText = "₹" + (income - totalSpent);
+}
+
+incomeInput.addEventListener("input", updateTracker);
+expenses.forEach(inp => inp.addEventListener("input", updateTracker));
+</script>
+
+</body>
+</html>

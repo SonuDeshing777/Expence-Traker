@@ -1,0 +1,93 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0; padding: 0;
+    background: #f0f2f5;
+    color: #333;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.summary div {
+    flex: 1 1 200px;
+    margin: 10px;
+    padding: 20px;
+    background: #2980b9;
+    color: white;
+    text-align: center;
+    border-radius: 10px;
+}
+
+.summary div h3 {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.summary div p {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.income-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.income-section input {
+    width: 300px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+.categories h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+#categoryList {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 15px;
+}
+
+#categoryList li {
+    background: #27ae60;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#categoryList li input {
+    width: 80px;
+    padding: 5px;
+    border-radius: 5px;
+    border: none;
+    text-align: right;
+}
